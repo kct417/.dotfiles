@@ -4,7 +4,7 @@ alias ...='cd ../..'
 alias cd..='cd ..'
 alias cd...='cd ../..'
 
-alias ls='ls --color=auto'
+alias ls='ls --color=auto --group-directories-first'
 alias ll='ls -la'
 alias la='ls -A'
 alias l='ls -CF'
@@ -12,6 +12,7 @@ alias l='ls -CF'
 if command -v nvim >/dev/null 2>&1; then
 	export EDITOR="nvim"
 	export VISUAL="nvim"
+	nivm() { "$EDITOR" "$@"; }
 else
 	export EDITOR="vim"
 	export VISUAL="vim"
