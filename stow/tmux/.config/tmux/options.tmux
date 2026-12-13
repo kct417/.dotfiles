@@ -41,7 +41,7 @@ set -g window-status-style fg=${fg},none
 set -g window-status-activity-style fg=${fg},none
 
 # Statusline - current window
-set -g window-status-current-format "#[fg=${blue}] #I: #{?client_prefix,#[fg=${magenta}],#[fg=${cyan}]}(✓) #[fg=${cyan}]#(echo '#{pane_current_path}' | rev | cut -d'/' -f-2 | rev) #[fg=${magenta}]"
+set -g window-status-current-format "#[fg=${blue}] #I: #{?client_prefix,#[fg=${magenta}],#[fg=${cyan}]}(✓) #[fg=${cyan}]#{d:pane_current_path}/#{b:pane_current_path}"
 
 # Statusline - other windows
 set -g window-status-format "#[fg=${blue}] #I: #[fg=${fg}]#W"
