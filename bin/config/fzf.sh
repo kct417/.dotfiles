@@ -1,3 +1,5 @@
+#!/usr/bin/env bash
+
 if [ "$1" = "install" ]; then
 	echo "--- fzf/install.sh ---"
 
@@ -20,7 +22,7 @@ elif [ "$1" = "uninstall" ]; then
 		~/.fzf/uninstall --xdg
 
 		rm -v ~/.local/bin/fzf*
-		rm -vrf ~/.fzf 
+		rm -vrf ~/.fzf
 	fi
 
 fi

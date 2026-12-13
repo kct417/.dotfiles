@@ -1,3 +1,5 @@
+#!/usr/bin/env bash
+
 packages=(
 	"bat:batcat"
 	"build-essential:gcc"
@@ -13,7 +15,7 @@ packages=(
 	"unzip:unzip"
 )
 
-if [ $1 = "install" ]; then
+if [ "$1" = "install" ]; then
 	echo "--- ubuntu/install.sh ---"
 
 	install=()
@@ -26,10 +28,10 @@ if [ $1 = "install" ]; then
 
 	[ ${#install[@]} -gt 0 ] && sudo apt install -y "${install[@]}"
 
-elif [ $1 = "init" ]; then
+elif [ "$1" = "init" ]; then
 	echo "--- ubuntu/init.sh ---"
 
-elif [ $1 = "uninstall" ]; then
+elif [ "$1" = "uninstall" ]; then
 	echo "--- ubuntu/uninstall.sh ---"
 
 	uninstall=()

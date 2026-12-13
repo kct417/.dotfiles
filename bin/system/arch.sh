@@ -1,3 +1,5 @@
+#!/usr/bin/env bash
+
 packages=(
 	"bat:bat"
 	"base-devel:gcc"
