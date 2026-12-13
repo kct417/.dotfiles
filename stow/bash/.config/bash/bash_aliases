@@ -1,35 +1,17 @@
-alias update='sudo apt update && sudo apt upgrade && sudo apt autoremove'
-alias packages='sudo apt-mark showmanual'
-alias reload='echo "Reloading $SHELL"; exec "$SHELL"'
-
 alias ~='cd -'
 alias ..='cd ..'
 alias ...='cd ../..'
 alias cd..='cd ..'
 alias cd...='cd ../..'
 
-alias ls='ls --color=auto'
+alias ls='ls --color=auto --group-directories-first'
 alias ll='ls -la'
 alias la='ls -A'
 alias l='ls -CF'
 
-alias rrm='rm -r'
-alias frrm='rm -rf'
-
-help() { "$@" --help; }
-version() { "$@" --version; }
-mkcd() { command mkdir "$1" && command cd "$1" || return; }
-
-alias py='python3'
-alias python='python3'
-
-if command -v nvim >/dev/null 2>&1; then
-	vi() { if [ $# -eq 0 ]; then command nvim .; else command nvim "$@"; fi; }
-	vim() { if [ $# -eq 0 ]; then command nvim .; else command nvim "$@"; fi; }
-else
-	vi() { if [ $# -eq 0 ]; then command vim .; else command vim "$@"; fi; }
-	vim() { if [ $# -eq 0 ]; then command vim .; else command vim "$@"; fi; }
-fi
+vi() { "$EDITOR" "$@"; }
+vim() { "$EDITOR" "$@"; }
+nivm() { "$EDITOR" "$@"; }
 
 alias cat='cat -n'
 if command -v batcat >/dev/null 2>&1; then
@@ -37,7 +19,6 @@ if command -v batcat >/dev/null 2>&1; then
 	alias catp='batcat --pager=never'
 	alias catn='batcat -n'
 	export MANPAGER="batcat -plman"
-	help() { "$@" --help 2>&1 | command batcat --plain --language=help; }
 fi
 
 if command -v eza >/dev/null 2>&1; then

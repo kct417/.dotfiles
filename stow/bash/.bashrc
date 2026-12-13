@@ -1,5 +1,8 @@
 PATH="$HOME/.local/bin:$PATH"
 
+export EDITOR="$(command -v nvim || command -v vim)"
+export VISUAL="$EDITOR"
+
 source /etc/skel/.bashrc
 
 PS1='\[\e]0;\w\a\]'\
@@ -12,7 +15,7 @@ PS2="\[\e[95m\]❯\[\e[0m\] "
 
 [ -f ~/.config/bash/bash_aliases ] && source ~/.config/bash/bash_aliases
 [ -f ~/.config/bash/bashrc_local ] && source ~/.config/bash/bashrc_local
- 
+
 [ -f ~/.config/git/ssh-agent.sh ] && source ~/.config/git/ssh-agent.sh
 [ -f ~/.config/git/git-prompt.sh ] && source ~/.config/git/git-prompt.sh
 [ -f ~/.local/share/blesh/ble.sh ] && source -- ~/.local/share/blesh/ble.sh

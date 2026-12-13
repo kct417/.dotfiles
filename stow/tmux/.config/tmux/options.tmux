@@ -3,14 +3,13 @@ set -g set-clipboard on
 set -g extended-keys on
 
 set -g default-terminal tmux-256color
-set -ga terminal-overrides ,*:Tc
-set -as terminal-features *:extkeys
-set -sg escape-time 300
+set -as terminal-features ,*:RGB
+set -sg escape-time 10
 
 set -g renumber-windows on
 set -g base-index 1
 set -g pane-base-index 1
-setw -g pane-base-index 1
+set -wg pane-base-index 1
 
 # theme
 
