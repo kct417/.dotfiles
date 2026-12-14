@@ -41,4 +41,4 @@ ble-import -d integration/fzf-key-bindings
 ble-bind -f 'M-C-?' kill-backward-cword
 ble-bind -f 'M-DEL' kill-backward-cword
 ble-bind -f 'M-C-h' kill-backward-cword
-ble-bind -f 'M-BS'  kill-backward-cword
+ble-bind -f 'M-BS' kill-backward-cword

@@ -7,11 +7,11 @@ if ! tmux has-session -t $SESSION_NAME 2>/dev/null; then
 fi
 
 case $- in
-    *i*)
-        if [ -z "$TMUX" ] &&
-           [ -z "$DISPLAY" ] &&
-           [ -z "$WAYLAND_DISPLAY" ]; then
-            exec tmux attach-session -t "$SESSION_NAME"
-        fi
-        ;;
+*i*)
+	if [ -z "$TMUX" ] &&
+		[ -z "$DISPLAY" ] &&
+		[ -z "$WAYLAND_DISPLAY" ]; then
+		exec tmux attach-session -t "$SESSION_NAME"
+	fi
+	;;
 esac
