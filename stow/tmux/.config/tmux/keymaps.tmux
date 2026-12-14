@@ -14,10 +14,10 @@ bind C-d detach-client
 
 bind C-t new-window -c "#{pane_current_path}"
 
-bind -n M-h split-window -hb
-bind -n M-j split-window -v
-bind -n M-k split-window -vb
-bind -n M-l split-window -h
+bind -n M-H split-window -hb
+bind -n M-J split-window -v
+bind -n M-K split-window -vb
+bind -n M-L split-window -h
 
 bind -n M-1 select-window -t 1
 bind -n M-2 select-window -t 2

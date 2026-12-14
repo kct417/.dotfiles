@@ -1,43 +1,55 @@
 local opt = vim.opt
-local status = ''
 
-vim.api.nvim_set_hl(0, "StatusLine", { bg = "none" })
-vim.api.nvim_set_hl(0, "StatusLineNC", { bg = "none" })
+-- UI
+opt.termguicolors = true
+opt.winborder = 'rounded'
+opt.cmdheight = 0
+opt.laststatus = 3
 
+vim.api.nvim_set_hl(0, 'StatusLine', { bg = 'none' })
+vim.api.nvim_set_hl(0, 'StatusLineNC', { bg = 'none' })
+
+-- Files
+opt.swapfile = false
+opt.backup = false
 opt.undofile = true
 
-opt.termguicolors = true
+-- Display
 opt.number = true
 opt.relativenumber = true
+opt.signcolumn = 'yes'
+opt.colorcolumn = '0'
 opt.scrolloff = 4
-opt.winborder = 'rounded'
 opt.wrap = false
 
-opt.startofline = false
-opt.colorcolumn = '0'
-opt.signcolumn = 'yes'
-opt.whichwrap = 'hl<>[,]'
-opt.backspace = { 'start', 'eol', 'indent' }
-
-opt.mouse = 'a'
-opt.clipboard = 'unnamedplus'
-
-opt.autoindent = true
-opt.smartindent = true
+-- Editing
 opt.tabstop = 4
 opt.softtabstop = 4
 opt.shiftwidth = 4
+opt.autoindent = true
+opt.smartindent = true
+opt.backspace = { 'start', 'eol', 'indent' }
 
-opt.incsearch = true
-opt.hlsearch = true
+-- Navigation
+opt.startofline = false
+opt.whichwrap = 'hl<>[,]'
+
+-- Input
+opt.mouse = 'a'
+opt.clipboard:append('unnamedplus')
+
+-- Search
 opt.ignorecase = true
 opt.smartcase = true
+opt.incsearch = true
+opt.hlsearch = true
 
+-- Splits
 opt.splitright = true
 opt.splitbelow = true
 
-status = status .. ' %t [%M] %Y '
-status = status .. '%='
-status = status .. ' row: %l col: %c percent: %p%% '
-opt.statusline = status
-opt.laststatus = 2
+-- Miscellaneous
+opt.isfname:append('@-@')
+
+-- Statusline
+opt.statusline = ' [%{%mode()%}] | %t [%M] %Y %= row: %l col: %c '
