@@ -17,7 +17,12 @@ keymap('n', '<leader>q', ':q<CR>', opts)
 keymap('n', '<leader>Q', ':q!<CR>', opts)
 keymap('n', '<leader>w', ':w<CR>', opts)
 keymap('n', '<leader>W', ':w!<CR>', opts)
-keymap('n', '<leader>u', ':update<CR>', opts)
+
+-- Undo
+keymap('n', '<leader>u', function()
+	vim.cmd.packadd('nvim.undotree')
+	require('undotree').open()
+end, opts)
 
 -- Search
 keymap('n', 'n', 'nzzzv', opts)
