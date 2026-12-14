@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+root_dir=$(dirname -- "${BASH_SOURCE[0]}")
+
 system=$(
 	source /etc/os-release
 	echo "$ID"
@@ -26,10 +28,10 @@ run_script() {
 	local action="$2"
 	local path
 
-	if [ -f "bin/system/$script.sh" ]; then
-		path="bin/system/$script.sh"
-	elif [ -f "bin/config/$script.sh" ]; then
-		path="bin/config/$script.sh"
+	if [ -f "$root_dir/bin/system/$script.sh" ]; then
+		path="$root_dir/bin/system/$script.sh"
+	elif [ -f "$root_dir/bin/config/$script.sh" ]; then
+		path="$root_dir/bin/config/$script.sh"
 	else
 		echo "[ERROR] $script not found" >&2
 		return 1
@@ -41,14 +43,14 @@ run_script() {
 	fi
 
 	echo "[${action^^}] $path"
-	source "$path" "$action" || return 1
+	source "$path" "$action"
 }
 
 run_configs() {
 	local action="$1"
 	local script name
 
-	for script in bin/config/*.sh; do
+	for script in "$root_dir"/bin/config/*.sh; do
 		[ -f "$script" ] || continue
 
 		name="${script##*/}"
@@ -65,7 +67,7 @@ run_configs() {
 		fi
 
 		echo "[${action^^}] $script"
-		source "$script" "$action" || return 1
+		source "$script" "$action"
 	done
 }
 
@@ -84,11 +86,11 @@ cleanup() {
 run_action() {
 	local action="$1"
 
-	run_script "$system" "$action" || return 1
-	run_configs "$action" || return 1
+	run_script "$system" "$action"
+	run_configs "$action"
 
 	if [ "$action" = "uninstall" ]; then
-		cleanup || return 1
+		cleanup
 	fi
 }
 
@@ -107,31 +109,31 @@ set -- "${args[@]}"
 if [ "$#" -gt 0 ]; then
 	if [[ "$1" != "install" && "$1" != "init" && "$1" != "uninstall" ]]; then
 		for script in "$@"; do
-			run_script "$script" install || exit 1
+			run_script "$script" install
 		done
 
 		for script in "$@"; do
-			run_script "$script" init || exit 1
+			run_script "$script" init
 		done
 
 	elif [ "$#" -gt 1 ]; then
 		action="$1"
 
 		for script in "${@:2}"; do
-			run_script "$script" "$action" || exit 1
+			run_script "$script" "$action"
 		done
 
 		if [ "$action" = "uninstall" ]; then
-			cleanup || exit 1
+			cleanup
 		fi
 
 	else
-		run_action "$1" || exit 1
+		run_action "$1"
 	fi
 
 else
-	run_action install || exit 1
-	run_action init || exit 1
+	run_action install
+	run_action init
 fi
 
 if [ "$dry_run" = true ]; then

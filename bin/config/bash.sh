@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-bashrc_local=stow/bash/.config/bash/bashrc_local
+bashrc_local="$root_dir/stow/bash/.config/bash/bashrc_local"
 
 if [ "$1" = "install" ]; then
 	echo "--- bash/install.sh ---"
